@@ -2,12 +2,12 @@
 service: store
 
 # Name of the container image.
-image: your-user/store
+image: oh84/store
 
 # Deploy to these servers.
 servers:
   web:
-    - 192.168.0.1
+    - <%= ENV["SERVER_IP"] %>
   # job:
   #   hosts:
   #     - 192.168.0.1
@@ -17,15 +17,16 @@ servers:
 # Remove this section when using multiple web servers and ensure you terminate SSL at your load balancer.
 #
 # Note: If using Cloudflare, set encryption mode in SSL/TLS setting to "Full" to enable CF-to-app encryption.
-proxy:
-  ssl: true
-  host: app.example.com
+proxy: false
+# proxy:
+#   ssl: true
+#   host: app.example.com
 
 # Credentials for your image host.
 registry:
   # Specify the registry server, if you're not using Docker Hub
   # server: registry.digitalocean.com / ghcr.io / ...
-  username: your-user
+  username: oh84
 
   # Always use an access token rather than real password when possible.
   password:
@@ -75,7 +76,7 @@ asset_path: /rails/public/assets
 
 # Configure the image builder.
 builder:
-  arch: amd64
+  arch: arm64
 
   # # Build image via remote server (useful for faster amd64 builds on arm64 computers)
   # remote: ssh://docker@docker-builder-server
@@ -88,11 +89,18 @@ builder:
   #   - RAILS_MASTER_KEY
 
 # Use a different ssh user than root
-# ssh:
-#   user: app
+ssh:
+  user: <%= ENV["SSH_USER"] %>
 
 # Use accessory services (secrets come from .kamal/secrets).
-# accessories:
+accessories:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    host: <%= ENV["SERVER_IP"] %>
+    env:
+      secret:
+        - TUNNEL_TOKEN
+    cmd: tunnel --no-autoupdate run
 #   db:
 #     image: mysql:8.0
 #     host: 192.168.0.2
