@@ -1,0 +1,13 @@
+{
+  "[erb]": {
+    "editor.defaultFormatter": "aliariff.vscode-erb-beautify"
+  },
+  "[ruby]": {
+    "editor.defaultFormatter": "rubocop.vscode-rubocop"
+  },
+  "github.copilot.enable": {
+    "*": false
+  },
+  "vscode-erb-beautify.keepBlankLines": 1,
+  "workbench.colorTheme": "Spinel"
+}

@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "shopify.ruby-extensions-pack",
+    "aliariff.vscode-erb-beautify",
+    "rubocop.vscode-rubocop"
+  ]
+}
